@@ -16,7 +16,8 @@ class JWT {
   JWT.decode(this.token) {
     if (token.split('.').length != 3) {
       throw ArgumentError(
-          'Invalid token: JWT consists of 3 parts (header, payload, signature) separated by dots.');
+        'Invalid token: JWT consists of 3 parts (header, payload, signature) separated by dots.',
+      );
     }
   }
 

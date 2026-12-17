@@ -37,16 +37,17 @@ class KeycloakConfig {
     List<String>? additionalScopes,
     bool? allowInsecureConnections,
     this.externalUserAgent = ExternalUserAgent.asWebAuthenticationSession,
-  })  : _additionalScopes = additionalScopes != null
-            ? List.unmodifiable(additionalScopes)
-            : null,
-        allowInsecureConnections =
-            allowInsecureConnections ?? !frontendUrl.startsWith('https://'),
-        assert(
-          RegExp(r'^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*$')
-              .hasMatch(bundleIdentifier),
-          'Invalid bundle identifier: must be a valid hostname (no spaces, underscores, etc.).',
-        );
+  }) : _additionalScopes = additionalScopes != null
+           ? List.unmodifiable(additionalScopes)
+           : null,
+       allowInsecureConnections =
+           allowInsecureConnections ?? !frontendUrl.startsWith('https://'),
+       assert(
+         RegExp(
+           r'^(?=.{1,255}$)[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?(?:\.[0-9A-Za-z](?:(?:[0-9A-Za-z]|-){0,61}[0-9A-Za-z])?)*$',
+         ).hasMatch(bundleIdentifier),
+         'Invalid bundle identifier: must be a valid hostname (no spaces, underscores, etc.).',
+       );
 
   /// The base URI for the authorization server.
   String get issuer => '$frontendUrl/realms/$realm';
@@ -55,10 +56,8 @@ class KeycloakConfig {
   String get redirectUri => '$bundleIdentifier://login-callback';
 
   /// The identifier for resources that the client wants to access.
-  List<String> get scopes => List.unmodifiable(<String>{
-        'openid',
-        ...?_additionalScopes,
-      });
+  List<String> get scopes =>
+      List.unmodifiable(<String>{'openid', ...?_additionalScopes});
 
   /// The user information endpoint to retrieve user profile data using a valid access token.
   String get userInfoEndpoint => '$issuer/protocol/openid-connect/userinfo';

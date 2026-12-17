@@ -6,14 +6,17 @@ part of '../keycloak_wrapper.dart';
 /// This performs a DNS lookup to verify connectivity.
 Future<bool> hasNetwork() async {
   try {
-    final result = await InternetAddress.lookup('example.com').timeout(
-        const Duration(seconds: 5),
-        onTimeout: () => <InternetAddress>[]);
+    final result = await InternetAddress.lookup(
+      'example.com',
+    ).timeout(const Duration(seconds: 5), onTimeout: () => <InternetAddress>[]);
 
     return result.isNotEmpty && result[0].rawAddress.isNotEmpty;
   } on SocketException catch (e) {
-    developer.log('Failed to connect to the internet.',
-        name: _packageName, error: e);
+    developer.log(
+      'Failed to connect to the internet.',
+      name: _packageName,
+      error: e,
+    );
     return false;
   }
 }
