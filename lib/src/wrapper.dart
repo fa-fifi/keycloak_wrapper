@@ -23,11 +23,11 @@ class KeycloakWrapper {
   /// By default, all errors will be printed into the console.
   void Function(String message, Object error, StackTrace stackTrace) onError =
       (message, error, stackTrace) => developer.log(
-            message,
-            name: _packageName,
-            error: error,
-            stackTrace: stackTrace,
-          );
+        message,
+        name: _packageName,
+        error: error,
+        stackTrace: stackTrace,
+      );
 
   factory KeycloakWrapper() => _instance ??= KeycloakWrapper._();
 
@@ -72,15 +72,18 @@ class KeycloakWrapper {
   /// expire within that duration.
   Future<void> exchangeTokens([Duration? duration]) async {
     if (_isBusy) {
-      developer.log('Token exchange already in progress, skipping.',
-          name: _packageName);
+      developer.log(
+        'Token exchange already in progress, skipping.',
+        name: _packageName,
+      );
       return;
     }
     _isBusy = true;
 
     try {
-      final securedRefreshToken =
-          await _secureStorage.read(key: _refreshTokenKey);
+      final securedRefreshToken = await _secureStorage.read(
+        key: _refreshTokenKey,
+      );
 
       if (securedRefreshToken == null) {
         developer.log('No refresh token found.', name: _packageName);
@@ -191,8 +194,10 @@ class KeycloakWrapper {
     _assertInitialization();
 
     if (_isBusy) {
-      developer.log('User login already in progress, skipping.',
-          name: _packageName);
+      developer.log(
+        'User login already in progress, skipping.',
+        name: _packageName,
+      );
       return false;
     }
     _isBusy = true;
@@ -241,8 +246,10 @@ class KeycloakWrapper {
     _assertInitialization();
 
     if (_isBusy) {
-      developer.log('User logout already in progress, skipping.',
-          name: _packageName);
+      developer.log(
+        'User logout already in progress, skipping.',
+        name: _packageName,
+      );
       return false;
     }
     _isBusy = true;
