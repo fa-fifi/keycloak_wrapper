@@ -4,13 +4,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.2] - 2026-12-22
+
+### Changed
+- Bump `flutter_appauth` from 13.2.0 to 13.3.0.
+- Bump `flutter_secure_storage` from 10.0.0 to 11.2.0.
+- Bump `shared_preferences` from 2.5.5 to 2.5.6.
+
 ## [1.5.1] - 2026-09-14
 
 ### Added
 - Add optional `loginHint` parameter to login method (#92). Thanks @FelipeQueFez for the PR.
 
 ### Changed
-- Bump flutter_appauth from 11.0.0 to 12.0.0.
+- Bump `flutter_appauth` from 11.0.0 to 12.0.0.
 - Migrate example app to built-in Kotlin.
 - Migrate example app to UIKit scene-based life cycle.
 
